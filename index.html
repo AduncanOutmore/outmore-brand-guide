@@ -320,6 +320,18 @@
       width: auto;
     }
 
+    .nav-logo-dark {
+      display: none;
+    }
+
+    [data-theme="dark"] .nav-logo-light {
+      display: none;
+    }
+
+    [data-theme="dark"] .nav-logo-dark {
+      display: block;
+    }
+
     .nav-logo-text {
       font-family: var(--font-display);
       font-size: 1.125rem;
@@ -1887,7 +1899,8 @@
     <div class="container-wide">
       <div class="nav-inner">
         <a href="#" class="nav-logo">
-          <img src="Logos/outmore logo.svg" alt="Outmore Living" onerror="this.style.display='none'">
+          <img src="Logos/outmore logo.svg" alt="Outmore Living" class="nav-logo-light" onerror="this.style.display='none'">
+          <img src="Logos/Outmore Living Logo White.svg" alt="Outmore Living" class="nav-logo-dark" onerror="this.style.display='none'">
         </a>
 
         <div class="nav-center">
@@ -2006,7 +2019,7 @@
         <p class="section-description">Our purpose and the promise we make to our customers.</p>
 
         <div class="tagline-showcase">
-          <p class="tagline">"Be Outmore."</p>
+          <p class="tagline">Be Outmore.</p>
           <p class="tagline-sub">Outmore Living creates heated outdoor furniture that extends life beyond four walls. We believe comfort shouldn't end at the door—it should follow you outside.</p>
         </div>
 
@@ -3141,7 +3154,7 @@
 
     // Search Functionality
     const searchData = [
-      { category: 'Brand', title: 'Mission', description: 'Our purpose and the promise we make to our customers. "Be Outmore."', href: '#mission' },
+      { category: 'Brand', title: 'Mission', description: 'Our purpose and the promise we make to our customers. Be Outmore.', href: '#mission' },
       { category: 'Brand', title: 'Brand Voice', description: 'Warm, confident, refined, and clear communication style.', href: '#voice' },
       { category: 'Brand', title: 'Messaging', description: 'Headlines, subheadlines, and calls to action.', href: '#messaging' },
       { category: 'Visual Identity', title: 'Logos', description: 'Logo assets and usage guidelines for light and dark backgrounds.', href: '#logos' },
