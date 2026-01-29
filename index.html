@@ -493,6 +493,167 @@
     }
 
     /* ============================================
+       MOBILE MENU DRAWER
+       ============================================ */
+    .mobile-menu-overlay {
+      position: fixed;
+      inset: 0;
+      background: hsl(var(--color-brand-jet) / 0.5);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 999;
+      opacity: 0;
+      visibility: hidden;
+      transition: all var(--duration-slow) var(--ease-out);
+    }
+
+    .mobile-menu-overlay.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-menu {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 85%;
+      max-width: 320px;
+      height: 100vh;
+      height: 100dvh;
+      background: hsl(var(--color-surface-overlay));
+      z-index: 1000;
+      transition: right var(--duration-slow) var(--ease-out);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mobile-menu.active {
+      right: 0;
+    }
+
+    .mobile-menu-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.25rem;
+      border-bottom: 1px solid hsl(var(--color-border));
+      flex-shrink: 0;
+    }
+
+    .mobile-menu-header span {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: var(--text-lg);
+    }
+
+    .mobile-menu-close {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      background: hsl(var(--color-muted) / 0.3);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      color: hsl(var(--color-foreground));
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    .mobile-menu-content {
+      flex: 1;
+      padding: 1rem 0;
+      overflow-y: auto;
+    }
+
+    .mobile-menu-section {
+      padding: 0.5rem 1.25rem;
+    }
+
+    .mobile-menu-section h4 {
+      font-family: var(--font-display);
+      font-size: var(--text-xs);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: hsl(var(--color-muted-foreground));
+      margin-bottom: 0.5rem;
+      padding: 0.5rem 0;
+    }
+
+    .mobile-menu-section a {
+      display: block;
+      padding: 0.75rem 0;
+      color: hsl(var(--color-foreground));
+      text-decoration: none;
+      font-size: var(--text-base);
+      border-bottom: 1px solid hsl(var(--color-border) / 0.5);
+      transition: color var(--duration-fast) var(--ease-out);
+    }
+
+    .mobile-menu-section a:last-child {
+      border-bottom: none;
+    }
+
+    .mobile-menu-section a:hover {
+      color: hsl(var(--color-primary));
+    }
+
+    .mobile-menu-footer {
+      padding: 1.25rem;
+      border-top: 1px solid hsl(var(--color-border));
+      flex-shrink: 0;
+    }
+
+    .mobile-menu-theme {
+      margin-bottom: 1rem;
+    }
+
+    .mobile-menu-theme-label {
+      font-size: var(--text-sm);
+      color: hsl(var(--color-muted-foreground));
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+
+    .mobile-menu-theme .theme-switcher {
+      width: 100%;
+      justify-content: space-between;
+      padding: 0.375rem;
+    }
+
+    .mobile-menu-theme .theme-btn {
+      flex: 1;
+    }
+
+    .mobile-menu-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .mobile-menu-actions .button {
+      width: 100%;
+      justify-content: center;
+    }
+
+    /* Hide nav items on mobile */
+    @media (max-width: 768px) {
+      .nav-actions .search-btn,
+      .nav-actions .theme-indicator,
+      .nav-actions .theme-switcher,
+      .nav-actions > .button-secondary {
+        display: none;
+      }
+
+      .nav-actions {
+        gap: 0.5rem;
+      }
+    }
+
+    /* ============================================
        COPY BUTTON & TOAST
        ============================================ */
     .copyable {
@@ -1992,6 +2153,72 @@
     </div>
   </nav>
 
+  <!-- Mobile Menu Overlay -->
+  <div id="mobile-menu-overlay" class="mobile-menu-overlay" onclick="closeMobileMenu()"></div>
+
+  <!-- Mobile Menu Drawer -->
+  <div id="mobile-menu" class="mobile-menu">
+    <div class="mobile-menu-header">
+      <span>Menu</span>
+      <button class="mobile-menu-close" onclick="closeMobileMenu()">×</button>
+    </div>
+    <div class="mobile-menu-content">
+      <div class="mobile-menu-section">
+        <h4>Brand</h4>
+        <a href="#mission" onclick="closeMobileMenu()">Mission</a>
+        <a href="#voice" onclick="closeMobileMenu()">Brand Voice</a>
+        <a href="#messaging" onclick="closeMobileMenu()">Messaging</a>
+      </div>
+      <div class="mobile-menu-section">
+        <h4>Visual Identity</h4>
+        <a href="#logos" onclick="closeMobileMenu()">Logos</a>
+        <a href="#colors" onclick="closeMobileMenu()">Colors</a>
+        <a href="#typography" onclick="closeMobileMenu()">Typography</a>
+        <a href="#iconography" onclick="closeMobileMenu()">Iconography</a>
+      </div>
+      <div class="mobile-menu-section">
+        <h4>Photography</h4>
+        <a href="#photography" onclick="closeMobileMenu()">Guidelines</a>
+        <a href="#thermal" onclick="closeMobileMenu()">Thermal Imaging</a>
+      </div>
+      <div class="mobile-menu-section">
+        <h4>Web</h4>
+        <a href="#motion" onclick="closeMobileMenu()">Motion & Animation</a>
+        <a href="#hover" onclick="closeMobileMenu()">Hover Effects</a>
+        <a href="#modals" onclick="closeMobileMenu()">Modals</a>
+        <a href="#components" onclick="closeMobileMenu()">Components</a>
+        <a href="#horizontal-scroll" onclick="closeMobileMenu()">Horizontal Scroll</a>
+        <a href="#glassmorphism" onclick="closeMobileMenu()">Glassmorphism</a>
+      </div>
+      <div class="mobile-menu-section">
+        <h4>Resources</h4>
+        <a href="#templates" onclick="closeMobileMenu()">Templates</a>
+        <a href="#downloads" onclick="closeMobileMenu()">Downloads</a>
+      </div>
+    </div>
+    <div class="mobile-menu-footer">
+      <div class="mobile-menu-theme">
+        <span class="mobile-menu-theme-label">Theme</span>
+        <div class="theme-switcher">
+          <button class="theme-btn" data-theme="light" title="Light">☀</button>
+          <button class="theme-btn" data-theme="beige" title="Beige">◐</button>
+          <button class="theme-btn" data-theme="white" title="White">○</button>
+          <button class="theme-btn" data-theme="dark" title="Dark">●</button>
+        </div>
+      </div>
+      <div class="mobile-menu-actions">
+        <button class="button button-secondary" onclick="openSearch(); closeMobileMenu();">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Search
+        </button>
+        <button class="button button-primary" onclick="exportPDF(); closeMobileMenu();">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          Export PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Main Content -->
   <main id="main-content">
     <!-- Hero Section -->
@@ -2963,6 +3190,32 @@
   </div>
 
   <script>
+    // Mobile Menu
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+    const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+
+    function openMobileMenu() {
+      mobileMenu.classList.add('active');
+      mobileMenuOverlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('active');
+      mobileMenuOverlay.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    mobileMenuBtn.addEventListener('click', openMobileMenu);
+
+    // Close mobile menu on escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('active')) {
+        closeMobileMenu();
+      }
+    });
+
     // Theme Switching
     const themeButtons = document.querySelectorAll('.theme-btn');
     const themeIndicator = document.getElementById('theme-indicator');
@@ -2973,8 +3226,8 @@
       document.documentElement.setAttribute('data-theme', theme);
       localStorage.setItem('outmore-theme', theme);
       themeButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.theme === theme));
-      themeIndicator.textContent = themeNames[theme];
-      currentThemeName.textContent = themeNames[theme];
+      if (themeIndicator) themeIndicator.textContent = themeNames[theme];
+      if (currentThemeName) currentThemeName.textContent = themeNames[theme];
     }
 
     themeButtons.forEach(btn => {
